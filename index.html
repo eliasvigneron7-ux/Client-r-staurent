@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf7f2;
+    --surface: #ffffff;
+    --border: #e8e0d0;
+    --gold: #a8863c;
+    --gold-dark: #7d6228;
+    --green: #3d8a5e;
+    --red: #c0392b;
+    --orange: #c0700a;
+    --text: #1a1612;
+    --text-muted: #8a7d6a;
+    --text-light: #b8ab9a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 60px 24px 40px;
+    background: var(--text);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a8863c' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 1;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 8vw, 62px);
+    font-weight: 300;
+    color: #f5f0e8;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    position: relative;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.5);
+    letter-spacing: 1px;
+    position: relative;
+  }
+
+  /* SECTION */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  .section {
+    margin-top: 40px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .section-sub {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  /* TABLE STATUS */
+  .tables-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  @media (max-width: 400px) {
+    .tables-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .table-card {
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    padding: 16px 10px;
+    text-align: center;
+    background: var(--surface);
+    transition: all 0.3s ease;
+  }
+
+  .table-card.libre {
+    border-color: var(--green);
+    background: rgba(61, 138, 94, 0.04);
+  }
+
+  .table-card.occupee {
+    border-color: var(--border);
+    background: #fafafa;
+    opacity: 0.7;
+  }
+
+  .table-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .table-status {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .table-card.libre .table-status { color: var(--green); }
+  .table-card.occupee .table-status { color: var(--text-light); }
+
+  /* APPEL SERVEUR */
+  .appel-section {
+    text-align: center;
+    padding: 32px 24px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+  }
+
+  .appel-prompt {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    letter-spacing: 0.3px;
+  }
+
+  .table-select {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .table-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .table-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .table-btn.selected {
+    background: var(--text);
+    border-color: var(--text);
+    color: #f5f0e8;
+  }
+
+  .btn-appel {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--text);
+    color: #f5f0e8;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-transform: uppercase;
+  }
+
+  .btn-appel:hover { background: var(--gold-dark); transform: translateY(-1px); }
+  .btn-appel:active { transform: scale(0.97); }
+  .btn-appel:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .appel-confirm {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 500;
+    justify-content: center;
+    padding: 14px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* MENU */
+  .menu-category {
+    margin-bottom: 28px;
+  }
+
+  .cat-title {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .cat-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .plat-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    transition: opacity 0.3s;
+  }
+
+  .plat-item:last-child { border-bottom: none; }
+
+  .plat-item.indisponible {
+    opacity: 0.4;
+  }
+
+  .plat-nom {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text);
+  }
+
+  .plat-item.indisponible .plat-nom {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+
+  .plat-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .tag-dispo {
+    background: rgba(61,138,94,0.1);
+    color: var(--green);
+  }
+
+  .tag-epuise {
+    background: rgba(192,57,43,0.08);
+    color: var(--red);
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Bienvenue</div>
+  <h1>Le <em>Château</em><br>de la Table</h1>
+  <div class="hero-sub">Restaurant gastronomique</div>
+</div>
+
+<div class="container">
+
+  <!-- TABLES DISPONIBLES -->
+  <div class="section">
+    <div class="section-title">Tables disponibles</div>
+    <div class="section-sub">Mise à jour en temps réel</div>
+    <div class="divider"></div>
+    <div class="tables-grid" id="tables-grid">
+      <!-- généré par JS -->
+    </div>
+  </div>
+
+  <!-- APPEL SERVEUR -->
+  <div class="section">
+    <div class="section-title">Appeler un serveur</div>
+    <div class="section-sub">Un besoin ? On arrive.</div>
+    <div class="divider"></div>
+    <div class="appel-section">
+      <div class="appel-prompt">Sélectionnez votre numéro de table</div>
+      <div class="table-select" id="table-select">
+        <!-- généré par JS -->
+      </div>
+      <button class="btn-appel" id="btn-appel" onclick="appelServeur()" disabled>
+        🔔 Appeler le serveur
+      </button>
+      <div class="appel-confirm" id="appel-confirm">
+        ✓ Votre serveur arrive dans un instant
+      </div>
+    </div>
+  </div>
+
+  <!-- CARTE DU JOUR -->
+  <div class="section">
+    <div class="section-title">La carte du jour</div>
+    <div class="section-sub">Disponibilité en direct</div>
+    <div class="divider"></div>
+    <div id="menu-container">
+      <div style="text-align:center;padding:30px;color:var(--text-muted);font-size:13px;">
+        Chargement de la carte...
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">Mis à jour en temps réel · Firebase</div>
+
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getDatabase, ref, onValue, push, set }
+    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+  // ════════════════════════════════════════
+  //  🔧 REMPLACE ICI avec ta config Firebase
+  //  (même config que tablette-restaurant.html)
+  // ════════════════════════════════════════
+  const firebaseConfig = {
+    apiKey: "AIzaSyBls9d42s5yXJULB_WIuYjWfIq36sPIfwc",
+    authDomain: "tab-resto.firebaseapp.com",
+    databaseURL: "https://tab-resto-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "tab-resto",
+    storageBucket: "tab-resto.firebasestorage.app",
+    messagingSenderId: "242338206762",
+    appId: "1:242338206762:web:c17ff2f809a9e8f96b5f53"
+  };
+  // ════════════════════════════════════════
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  const TABLES = 8;
+  let tablesState = {};
+  let appelsState = {};
+  let selectedTable = null;
+  let cooldown = false;
+
+  // ── TABLES UI ─────────────────────────
+  function initTableSelect() {
+    const sel = document.getElementById('table-select');
+    sel.innerHTML = '';
+    for (let i = 1; i <= TABLES; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'table-btn';
+      btn.textContent = i;
+      btn.onclick = () => selectTable(i);
+      btn.id = `sel-${i}`;
+      sel.appendChild(btn);
+    }
+  }
+
+  function selectTable(num) {
+    selectedTable = num;
+    document.querySelectorAll('.table-btn').forEach(b => b.classList.remove('selected'));
+    document.getElementById(`sel-${num}`).classList.add('selected');
+    document.getElementById('btn-appel').disabled = false;
+    document.getElementById('appel-confirm').style.display = 'none';
+  }
+
+  window.appelServeur = async () => {
+    if (!selectedTable || cooldown) return;
+    cooldown = true;
+
+    const btn = document.getElementById('btn-appel');
+    const confirm = document.getElementById('appel-confirm');
+    btn.disabled = true;
+    btn.textContent = '⏳ Envoi...';
+
+    await push(ref(db, 'appels'), {
+      table: selectedTable,
+      ts: Date.now()
+    });
+
+    btn.style.display = 'none';
+    confirm.style.display = 'flex';
+
+    setTimeout(() => {
+      btn.style.display = 'inline-flex';
+      btn.textContent = '🔔 Appeler le serveur';
+      confirm.style.display = 'none';
+      cooldown = false;
+    }, 30000); // cooldown 30s
+  };
+
+  // ── TABLES STATUS ─────────────────────
+  function initTablesGrid() {
+    const grid = document.getElementById('tables-grid');
+    grid.innerHTML = '';
+    for (let i = 1; i <= TABLES; i++) {
+      const card = document.createElement('div');
+      card.className = 'table-card';
+      card.id = `tcard-${i}`;
+      card.innerHTML = `
+        <div class="table-num">${i}</div>
+        <div class="table-status">—</div>
+      `;
+      grid.appendChild(card);
+    }
+  }
+
+  onValue(ref(db, 'tables'), (snap) => {
+    tablesState = snap.val() || {};
+    for (let i = 1; i <= TABLES; i++) {
+      const status = tablesState[i] || 'libre';
+      const card = document.getElementById(`tcard-${i}`);
+      if (!card) continue;
+      card.className = 'table-card ' + status;
+      card.querySelector('.table-status').textContent = status === 'libre' ? 'Libre' : 'Occupée';
+    }
+  });
+
+  // ── MENU ──────────────────────────────
+  const PLATS = [
+    { id: 'salade', nom: 'Salade César', cat: 'Entrées' },
+    { id: 'soupe', nom: 'Soupe du jour', cat: 'Entrées' },
+    { id: 'carpaccio', nom: 'Carpaccio de bœuf', cat: 'Entrées' },
+    { id: 'entrecote', nom: 'Entrecôte grillée', cat: 'Plats' },
+    { id: 'saumon', nom: 'Saumon en croûte', cat: 'Plats' },
+    { id: 'risotto', nom: 'Risotto champignons', cat: 'Plats' },
+    { id: 'poulet', nom: 'Suprême de volaille', cat: 'Plats' },
+    { id: 'fondant', nom: 'Fondant au chocolat', cat: 'Desserts' },
+    { id: 'creme', nom: 'Crème brûlée', cat: 'Desserts' },
+    { id: 'tarte', nom: 'Tarte tatin', cat: 'Desserts' },
+  ];
+
+  function renderMenu(state) {
+    const container = document.getElementById('menu-container');
+    container.innerHTML = '';
+    const cats = [...new Set(PLATS.map(p => p.cat))];
+    cats.forEach(cat => {
+      const plats = PLATS.filter(p => p.cat === cat);
+      const catDiv = document.createElement('div');
+      catDiv.className = 'menu-category';
+      catDiv.innerHTML = `<div class="cat-title">${cat}</div>`;
+      plats.forEach(plat => {
+        const dispo = state[plat.id] !== false;
+        const item = document.createElement('div');
+        item.className = `plat-item ${dispo ? '' : 'indisponible'}`;
+        item.innerHTML = `
+          <div class="plat-nom">${plat.nom}</div>
+          <span class="plat-tag ${dispo ? 'tag-dispo' : 'tag-epuise'}">
+            ${dispo ? 'Disponible' : 'Épuisé'}
+          </span>
+        `;
+        catDiv.appendChild(item);
+      });
+      container.appendChild(catDiv);
+    });
+  }
+
+  // Affiche tout de suite avec tous disponibles (avant Firebase)
+  renderMenu({});
+
+  onValue(ref(db, 'plats'), (snap) => {
+    renderMenu(snap.val() || {});
+  });
+
+  // ── START ─────────────────────────────
+  initTablesGrid();
+  initTableSelect();
+</script>
+</body>
+</html>
